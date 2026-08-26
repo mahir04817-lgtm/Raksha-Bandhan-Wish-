@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan Wish</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(45deg, #ff007f, #7f00ff, #00d4ff);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: white;
+            padding: 15px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 25px 15px;
+            max-width: 420px;
+            margin: auto;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .sender-box {
+            background: #ffeb3b;
+            color: #000;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animated-heading {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 2px 2px 8px #000;
+            margin: 15px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* GIF / Rakhi Image */
+        .rakhi-img {
+            width: 80%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin: 15px 0;
+            filter: drop-shadow(0px 0px 10px rgba(255,255,255,0.8));
+        }
+
+        .wish-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 15px 0;
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        /* Input & Share Button Box */
+        .share-box {
+            margin-top: 25px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            color: #333;
+        }
+
+        .share-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #7f00ff;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- बैकग्राउंड सॉन्ग (ऑडियो) -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="main-card">
+        <!-- भेजने वाले का नाम -->
+        <div class="sender-box" id="senderName">...</div>
+
+        <!-- मुख्य टाइटल -->
+        <div class="animated-heading">🎀 हैप्पी रक्षाबंधन 🎀</div>
+
+        <!-- एनिमेटेड GIF / रक्षाबंधन इमेज -->
+        <img class="rakhi-img" src="https://media.giphy.com/media/l1IPZ9M7e7n6eM8eY/giphy.gif" alt="Raksha Bandhan GIF">
+
+        <!-- शायरी / मैसेज -->
+        <div class="wish-text">
+✨ To My Wonderful Didi ✨
+A thread of love, a lifetime of protection, and endless sweet memories!<br><br>
+Thank you for being the sweetest part of my life. 🌸
+Wishing you a very Happy & Blessed Raksha Bandhan! 🎁💕        
+</div>
+
+        <!-- नाम डालकर लिंक बनाने का बॉक्स -->
+        <div class="share-box">
+            <h4 style="margin-bottom: 10px; color: #555;">अपना नाम लिखकर लिंक भेजें:</h4>
+            <input type="text" id="userName" placeholder="यहाँ अपना नाम लिखें...">
+            <button class="btn-whatsapp" onclick="shareWish()">
+                <i class="fab fa-whatsapp" style="font-size:24px;"></i> WhatsApp पर शेयर करें
+            </button>
+        </div>
+    </div>
+
+<script>
+    // 1. म्यूजिक ऑटो-प्ले या टच करने पर चालू होना
+    document.body.addEventListener('click', function() {
+        var audio = document.getElementById("bgMusic");
+        audio.play();
+    }, { once: true });
+
+    // 2. URL से नाम पढ़ना
+    const urlParams = new URLSearchParams(window.location.search);
+    const fromName = urlParams.get('n') || "आपके शुभचिंतक";
+    document.getElementById("senderName").innerText = "👉 " + fromName + " 👈 की तरफ से";
+
+    // 3. WhatsApp Link जनरेटर फ़ंक्शन
+    function shareWish() {
+        let name = document.getElementById("userName").value.trim();
+        if (name === "") {
+            alert("कृपया अपना नाम ज़रूर लिखें!");
+            return;
+        }
+
+        let baseUrl = window.location.href.split('?')[0];
+        let finalUrl = baseUrl + "?n=" + encodeURIComponent(name);
+
+        let msg = "✨ *" + name + "* ने आपके लिए एक स्पेशल रक्षाबंधन का गिफ्ट/मैसेज भेजा है! 🎁\n\nनीचे दिए लिंक पर क्लिक करके देखें 👇\n" + finalUrl;
+
+        window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
+    }
+</script>
+
+</body>
+</html>
